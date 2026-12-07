@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-11-30T13:47:19Z",
+  "scannedAt": "2026-12-07T13:33:53Z",
   "scannerVersion": "1.0.0",
   "goVersion": "go1.27.3",
   "results": [
@@ -145,7 +145,9 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 0
     },
     {
@@ -493,7 +495,9 @@
           "SHA256-RSA",
           "SHA384-RSA",
           "SHA384-RSA",
-          "SHA256-RSA"
+          "SHA256-RSA",
+          "SHA384-RSA",
+          "SHA384-RSA"
         ],
         "valid": true
       },
@@ -689,6 +693,11 @@
         ],
         "valid": true
       },
+      "http": {
+        "hsts": false,
+        "server": "Microsoft-IIS/8.5",
+        "cdn": null
+      },
       "probes": {
         "default": {
           "ok": true,
@@ -704,19 +713,20 @@
         },
         "tls13": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "legacy": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         }
       },
       "grade": "D",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "NO_HSTS"
+      ],
       "hndlRisk": 100
     },
     {
@@ -1007,7 +1017,7 @@
       "shelfLifeYears": 10,
       "reachable": true,
       "tls": {
-        "maxVersion": "TLS1.3",
+        "maxVersion": "TLS1.2",
         "defaultGroup": "P-256",
         "pqHybrid": {
           "x25519mlkem768": false,
@@ -1015,7 +1025,7 @@
           "secp384r1mlkem1024": false
         },
         "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
+        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
         "alpn": "http/1.1"
       },
       "cert": {
@@ -1038,7 +1048,7 @@
       "probes": {
         "default": {
           "ok": true,
-          "detail": "TLS1.3 P-256"
+          "detail": "TLS1.2 P-256"
         },
         "pqOnly": {
           "ok": false,
@@ -1049,7 +1059,8 @@
           "detail": "TLS_FAIL"
         },
         "tls13": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         },
         "legacy": {
           "ok": false,
@@ -1059,7 +1070,7 @@
           "ok": true
         }
       },
-      "grade": "C",
+      "grade": "D",
       "hygieneFlags": [],
       "hndlRisk": 60
     },
@@ -1494,10 +1505,9 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Sectigo Public Server Authentication CA DV R36,O=Sectigo Limited,C=GB",
-        "notAfter": "2026-12-12T23:59:59Z",
+        "issuer": "CN=RapidSSL G5 TLS RSA4096 SHA384 2022 CA1,O=DigiCert\\, Inc.,C=US",
+        "notAfter": "2027-06-06T23:59:59Z",
         "chainSignatureAlgorithms": [
-          "SHA384-RSA",
           "SHA384-RSA"
         ],
         "valid": true
@@ -1532,9 +1542,7 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 100
     },
     {
@@ -1951,33 +1959,8 @@
       "shelfLifeYears": 25,
       "reachable": false,
       "error": {
-        "code": "TLS_FAIL",
-        "detail": "read tcp 10.1.0.241:44222-\u003e164.100.78.245:443: read: connection reset by peer"
-      },
-      "probes": {
-        "default": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": false
-        }
+        "code": "TIMEOUT",
+        "detail": "dial tcp 164.100.78.245:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -2193,7 +2176,7 @@
       "reachable": false,
       "error": {
         "code": "TIMEOUT",
-        "detail": "dial tcp 117.240.232.230:443: i/o timeout"
+        "detail": "dial tcp 115.113.188.30:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -2449,9 +2432,11 @@
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=YE1,O=Let's Encrypt,C=US",
         "notAfter": "2027-02-25T06:08:08Z",
-        "chainSignatureAlgorithms": [],
-        "valid": false,
-        "validationError": "x509: certificate signed by unknown authority"
+        "chainSignatureAlgorithms": [
+          "ECDSA-SHA384",
+          "ECDSA-SHA384"
+        ],
+        "valid": true
       },
       "http": {
         "hsts": true,
@@ -2482,10 +2467,8 @@
           "ok": true
         }
       },
-      "grade": "F",
-      "hygieneFlags": [
-        "CERT_INVALID"
-      ],
+      "grade": "D",
+      "hygieneFlags": [],
       "hndlRisk": 100
     },
     {
@@ -2659,12 +2642,17 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=RapidSSL TLS RSA CA G1,OU=www.digicert.com,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-21T23:59:59Z",
+        "issuer": "CN=RapidSSL G5 TLS RSA4096 SHA384 2022 CA1,O=DigiCert\\, Inc.,C=US",
+        "notAfter": "2027-06-09T23:59:59Z",
         "chainSignatureAlgorithms": [
-          "SHA256-RSA"
+          "SHA384-RSA"
         ],
         "valid": true
+      },
+      "http": {
+        "hsts": true,
+        "server": "Apache",
+        "cdn": null
       },
       "probes": {
         "default": {
@@ -2685,8 +2673,7 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         }
       },
       "grade": "A+",
@@ -2884,7 +2871,9 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 0
     },
     {
@@ -3015,7 +3004,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "CloudFront",
+        "server": "nginx",
         "cdn": "cloudfront"
       },
       "probes": {
@@ -3140,10 +3129,6 @@
         ],
         "valid": true
       },
-      "http": {
-        "hsts": false,
-        "cdn": null
-      },
       "probes": {
         "default": {
           "ok": true,
@@ -3166,13 +3151,12 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         }
       },
       "grade": "D",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 60
     },
     {
@@ -3262,11 +3246,11 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GeoTrust TLS RSA CA G1,OU=www.digicert.com,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-06T23:59:59Z",
+        "issuer": "CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1,O=DigiCert\\, Inc.,C=US",
+        "notAfter": "2027-02-15T23:59:59Z",
         "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
+          "SHA384-RSA",
+          "SHA384-RSA"
         ],
         "valid": true
       },
@@ -3298,7 +3282,6 @@
       },
       "grade": "A+",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -3820,7 +3803,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v101nyc1-www",
+        "server": "v/7.0.6/6.6.9/v107nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -4276,7 +4259,7 @@
       "reachable": false,
       "error": {
         "code": "TIMEOUT",
-        "detail": "dial tcp 103.57.226.193:443: i/o timeout"
+        "detail": "dial tcp 103.58.114.193:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -4292,7 +4275,7 @@
       "reachable": false,
       "error": {
         "code": "TIMEOUT",
-        "detail": "dial tcp 1.7.145.52:443: i/o timeout"
+        "detail": "dial tcp 14.96.144.52:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -4856,14 +4839,66 @@
       "subsector": "nit",
       "verified": true,
       "shelfLifeYears": 5,
-      "reachable": false,
-      "error": {
-        "code": "TIMEOUT",
-        "detail": "dial tcp 14.139.60.10:443: i/o timeout"
+      "reachable": true,
+      "tls": {
+        "maxVersion": "TLS1.2",
+        "defaultGroup": "P-256",
+        "pqHybrid": {
+          "x25519mlkem768": false,
+          "secp256r1mlkem768": false,
+          "secp384r1mlkem1024": false
+        },
+        "legacyEnabled": true,
+        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
       },
-      "grade": null,
-      "hygieneFlags": [],
-      "hndlRisk": 0
+      "cert": {
+        "keyAlgorithm": "RSA",
+        "keySize": 2048,
+        "signatureAlgorithm": "SHA256-RSA",
+        "issuer": "CN=GoDaddy TLS Intermediate CA DV - R1v1,O=GoDaddy.com,C=US",
+        "notAfter": "2027-04-04T11:27:54Z",
+        "chainSignatureAlgorithms": [
+          "SHA256-RSA",
+          "SHA256-RSA",
+          "SHA256-RSA"
+        ],
+        "valid": true
+      },
+      "http": {
+        "hsts": true,
+        "server": "Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips",
+        "cdn": null
+      },
+      "probes": {
+        "default": {
+          "ok": true,
+          "detail": "TLS1.2 P-256"
+        },
+        "pqOnly": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "pqAlt": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "tls13": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "legacy": {
+          "ok": true,
+          "detail": "TLS1.1"
+        },
+        "head": {
+          "ok": true
+        }
+      },
+      "grade": "D",
+      "hygieneFlags": [
+        "LEGACY_TLS"
+      ],
+      "hndlRisk": 32
     },
     {
       "host": "nitsri.ac.in",
@@ -5092,7 +5127,8 @@
           "SHA384-RSA",
           "SHA384-RSA"
         ],
-        "valid": true
+        "valid": false,
+        "validationError": "x509: certificate has expired or is not yet valid: current time 2026-12-07T13:35:31Z is after 2026-12-02T23:59:59Z"
       },
       "probes": {
         "default": {
@@ -5120,9 +5156,10 @@
           "detail": "TLS_FAIL"
         }
       },
-      "grade": "D",
+      "grade": "F",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
+        "CERT_EXPIRING_SOON",
+        "CERT_INVALID"
       ],
       "hndlRisk": 56
     },
@@ -5136,7 +5173,7 @@
       "reachable": false,
       "error": {
         "code": "TIMEOUT",
-        "detail": "dial tcp 164.100.141.48:443: i/o timeout"
+        "detail": "dial tcp 117.250.67.148:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -5151,15 +5188,15 @@
       "shelfLifeYears": 10,
       "reachable": true,
       "tls": {
-        "maxVersion": "TLS1.2",
-        "defaultGroup": "P-256",
+        "maxVersion": "TLS1.3",
+        "defaultGroup": "X25519",
         "pqHybrid": {
-          "x25519mlkem768": false,
+          "x25519mlkem768": true,
           "secp256r1mlkem768": false,
           "secp384r1mlkem1024": false
         },
         "legacyEnabled": false,
-        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+        "cipherSuite": "TLS_AES_128_GCM_SHA256"
       },
       "cert": {
         "keyAlgorithm": "RSA",
@@ -5180,19 +5217,17 @@
       "probes": {
         "default": {
           "ok": true,
-          "detail": "TLS1.2 P-256"
+          "detail": "TLS1.3 X25519"
         },
         "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "pqAlt": {
           "ok": false,
           "detail": "TLS_FAIL"
         },
         "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "legacy": {
           "ok": false,
@@ -5202,9 +5237,9 @@
           "ok": true
         }
       },
-      "grade": "D",
+      "grade": "B",
       "hygieneFlags": [],
-      "hndlRisk": 60
+      "hndlRisk": 18
     },
     {
       "host": "ondc.org",
@@ -5477,7 +5512,7 @@
       "reachable": false,
       "error": {
         "code": "TLS_FAIL",
-        "detail": "read tcp 10.1.0.241:45460-\u003e164.100.83.176:443: read: connection reset by peer"
+        "detail": "read tcp 10.0.133.222:35140-\u003e164.100.83.176:443: read: connection reset by peer"
       },
       "probes": {
         "default": {
@@ -5606,8 +5641,8 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "awselb/2.0",
+        "hsts": true,
+        "server": "nginx",
         "cdn": null
       },
       "probes": {
@@ -5636,9 +5671,7 @@
         }
       },
       "grade": "D",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 49
     },
     {
@@ -5764,7 +5797,9 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 0
     },
     {
@@ -5984,69 +6019,14 @@
       "subsector": "welfare",
       "verified": true,
       "shelfLifeYears": 25,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.2",
-        "defaultGroup": "X25519",
-        "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": true,
-        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
-        "alpn": "http/1.1"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp 34.93.80.85:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GoDaddy TLS Intermediate CA DV - R1v1,O=GoDaddy.com,C=US",
-        "notAfter": "2027-03-26T05:15:22Z",
-        "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
-        ],
-        "valid": false,
-        "validationError": "x509: certificate signed by unknown authority"
-      },
-      "http": {
-        "hsts": false,
-        "server": "Microsoft-IIS/10.0",
-        "cdn": "other"
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.2 X25519"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "legacy": {
-          "ok": true,
-          "detail": "TLS1.1"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "F",
-      "hygieneFlags": [
-        "CERT_INVALID",
-        "LEGACY_TLS",
-        "NO_HSTS"
-      ],
-      "hndlRisk": 100
+      "grade": null,
+      "hygieneFlags": [],
+      "hndlRisk": 0
     },
     {
       "host": "pnb.bank.in",
@@ -6265,64 +6245,14 @@
       "subsector": "state",
       "verified": true,
       "shelfLifeYears": 25,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "P-256",
-        "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
-        "alpn": "http/1.1"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp [2403:89c0:1::8:a2]:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=RapidSSL G5 TLS RSA4096 SHA384 2022 CA1,O=DigiCert\\, Inc.,C=US",
-        "notAfter": "2027-05-30T23:59:59Z",
-        "chainSignatureAlgorithms": [
-          "SHA384-RSA",
-          "SHA384-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": false,
-        "cdn": null
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.3 P-256"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": true
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "C",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
-      "hndlRisk": 100
+      "grade": null,
+      "hygieneFlags": [],
+      "hndlRisk": 0
     },
     {
       "host": "razorpay.com",
@@ -6455,60 +6385,12 @@
       "subsector": "central_portal",
       "verified": true,
       "shelfLifeYears": 25,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "X25519MLKEM768",
-        "pqHybrid": {
-          "x25519mlkem768": true,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
-        "alpn": "h2"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp 164.100.166.109:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=YR2,O=Let's Encrypt,C=US",
-        "notAfter": "2027-02-11T18:33:30Z",
-        "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": true,
-        "server": "nginx",
-        "cdn": null
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.3 X25519MLKEM768"
-        },
-        "pqOnly": {
-          "ok": true
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": true
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "A+",
+      "grade": null,
       "hygieneFlags": [],
       "hndlRisk": 0
     },
@@ -6739,12 +6621,17 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA256",
         "issuer": "CN=WE1,O=Google Trust Services,C=US",
-        "notAfter": "2027-01-03T18:55:29Z",
+        "notAfter": "2027-03-03T22:24:48Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384",
           "SHA256-RSA"
         ],
         "valid": true
+      },
+      "http": {
+        "hsts": false,
+        "server": "cloudflare",
+        "cdn": "cloudflare"
       },
       "probes": {
         "default": {
@@ -6766,13 +6653,13 @@
           "detail": "TLS1.1"
         },
         "head": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         }
       },
       "grade": "A",
       "hygieneFlags": [
-        "LEGACY_TLS"
+        "LEGACY_TLS",
+        "NO_HSTS"
       ],
       "hndlRisk": 0
     },
@@ -6798,12 +6685,12 @@
       "cert": {
         "keyAlgorithm": "RSA",
         "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GlobalSign GCC R3 EV TLS CA 2025,O=GlobalSign nv-sa,C=BE",
-        "notAfter": "2026-12-12T09:06:23Z",
+        "signatureAlgorithm": "SHA384-RSA",
+        "issuer": "CN=GlobalSign GCC R46 EV TLS CA 2025,O=GlobalSign nv-sa,C=BE",
+        "notAfter": "2027-06-18T06:46:18Z",
         "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
+          "SHA384-RSA",
+          "SHA384-RSA"
         ],
         "valid": true
       },
@@ -6838,7 +6725,6 @@
       },
       "grade": "D",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 100
@@ -7545,7 +7431,7 @@
       "reachable": false,
       "error": {
         "code": "TLS_FAIL",
-        "detail": "read tcp 10.1.0.241:52638-\u003e103.194.45.1:443: read: connection reset by peer"
+        "detail": "read tcp 10.0.133.222:39354-\u003e103.194.45.1:443: read: connection reset by peer"
       },
       "probes": {
         "default": {
@@ -7554,19 +7440,19 @@
         },
         "pqOnly": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "pqAlt": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "tls13": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "legacy": {
           "ok": false,
-          "detail": "TIMEOUT"
+          "detail": "TLS_FAIL"
         },
         "head": {
           "ok": false
@@ -7882,7 +7768,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v107nyc1-www",
+        "server": "v/7.0.6/6.6.9/v108nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -7951,8 +7837,8 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Amazon RSA 2048 M04,O=Amazon,C=US",
-        "notAfter": "2027-02-01T23:59:59Z",
+        "issuer": "CN=Amazon RSA 2048 S25,O=Amazon,C=US",
+        "notAfter": "2027-06-20T05:14:29Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -8088,7 +7974,6 @@
       },
       "http": {
         "hsts": true,
-        "server": "Google Frontend",
         "cdn": null
       },
       "probes": {
@@ -8208,7 +8093,7 @@
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
         "issuer": "CN=YR2,O=Let's Encrypt,C=US",
-        "notAfter": "2026-12-07T10:23:34Z",
+        "notAfter": "2027-03-01T08:13:48Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -8244,9 +8129,7 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 0
     },
     {
@@ -8351,7 +8234,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v102nyc1-www",
+        "server": "v/7.0.6/6.6.9/v100nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -8479,7 +8362,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v101nyc1-www",
+        "server": "v/7.0.6/6.6.9/v108nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -8506,7 +8389,9 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 0
     },
     {
@@ -8918,7 +8803,8 @@
         "defaultGroup": "X25519MLKEM768",
         "pqHybrid": {
           "x25519mlkem768": true,
-          "secp256r1mlkem768": true
+          "secp256r1mlkem768": false,
+          "secp384r1mlkem1024": false
         },
         "legacyEnabled": true,
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -8928,8 +8814,8 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Amazon RSA 2048 M01,O=Amazon,C=US",
-        "notAfter": "2027-01-17T23:59:59Z",
+        "issuer": "CN=GeoTrust TLS RSA CA G1,OU=www.digicert.com,O=DigiCert Inc,C=US",
+        "notAfter": "2027-03-19T23:59:59Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -8939,7 +8825,7 @@
       "http": {
         "hsts": true,
         "server": "Server",
-        "cdn": "cloudfront"
+        "cdn": "other"
       },
       "probes": {
         "default": {
@@ -8950,7 +8836,8 @@
           "ok": true
         },
         "pqAlt": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         },
         "tls13": {
           "ok": true
@@ -9159,6 +9046,7 @@
       },
       "grade": "F",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "CERT_INVALID"
       ],
       "hndlRisk": 32
@@ -9292,6 +9180,7 @@
       },
       "grade": "A+",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -9436,7 +9325,7 @@
       "reachable": false,
       "error": {
         "code": "DNS_FAIL",
-        "detail": "DNS lookup failed: lookup www.ap.gov.in on 127.0.0.53:53: server misbehaving"
+        "detail": "DNS lookup failed: lookup www.ap.gov.in: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -9854,7 +9743,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-12T23:59:59Z",
+        "notAfter": "2027-05-20T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
@@ -9888,9 +9777,7 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 0
     },
     {
@@ -9917,8 +9804,8 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Amazon RSA 2048 M04,O=Amazon,C=US",
-        "notAfter": "2026-12-04T23:59:59Z",
+        "issuer": "CN=Amazon RSA 2048 S25,O=Amazon,C=US",
+        "notAfter": "2027-06-09T12:00:22Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -9954,9 +9841,7 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 68
     },
     {
@@ -10273,6 +10158,7 @@
       },
       "grade": "D",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "LEGACY_TLS"
       ],
       "hndlRisk": 23
@@ -11241,6 +11127,7 @@
       },
       "grade": "A+",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -11725,6 +11612,10 @@
         ],
         "valid": true
       },
+      "http": {
+        "hsts": true,
+        "cdn": null
+      },
       "probes": {
         "default": {
           "ok": true,
@@ -11746,8 +11637,7 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         }
       },
       "grade": "C",
@@ -12443,7 +12333,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA256",
         "issuer": "CN=WE1,O=Google Trust Services,C=US",
-        "notAfter": "2027-01-01T22:04:25Z",
+        "notAfter": "2027-03-01T23:37:07Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384",
           "SHA256-RSA"
@@ -12577,7 +12467,7 @@
       },
       "http": {
         "hsts": false,
-        "server": "CloudFront",
+        "server": "Apache",
         "cdn": "cloudfront"
       },
       "probes": {
@@ -12760,7 +12650,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-09T23:59:59Z",
+        "notAfter": "2027-06-23T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
@@ -12796,7 +12686,6 @@
       },
       "grade": "A",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "LEGACY_TLS",
         "NO_HSTS"
       ],
@@ -13107,7 +12996,6 @@
       },
       "http": {
         "hsts": false,
-        "server": "Apache",
         "cdn": "other"
       },
       "probes": {
@@ -13174,7 +13062,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v105nyc1-www",
+        "server": "v/7.0.6/6.6.9/v108nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -13682,7 +13570,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA256",
         "issuer": "CN=WE1,O=Google Trust Services,C=US",
-        "notAfter": "2027-01-05T09:11:36Z",
+        "notAfter": "2027-03-05T10:08:05Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384",
           "SHA256-RSA"
@@ -13911,6 +13799,7 @@
       },
       "grade": "A+",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -14080,7 +13969,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v100nyc1-www",
+        "server": "v/7.0.6/6.6.9/v101nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -14401,11 +14290,6 @@
         ],
         "valid": true
       },
-      "http": {
-        "hsts": true,
-        "server": "AkamaiGHost",
-        "cdn": "akamai"
-      },
       "probes": {
         "default": {
           "ok": true,
@@ -14426,7 +14310,8 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         }
       },
       "grade": "A+",
@@ -14456,11 +14341,11 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GlobalSign RSA OV SSL CA 2018,O=GlobalSign nv-sa,C=BE",
-        "notAfter": "2026-12-12T09:01:23Z",
+        "issuer": "CN=GlobalSign GCC R46 OV TLS CA 2025,O=GlobalSign nv-sa,C=BE",
+        "notAfter": "2027-06-18T06:46:13Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
-          "SHA256-RSA"
+          "SHA384-RSA"
         ],
         "valid": true
       },
@@ -14494,9 +14379,7 @@
         }
       },
       "grade": "D",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 100
     },
     {
@@ -15156,7 +15039,7 @@
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
         "issuer": "CN=DigiCert EV RSA CA G2,O=DigiCert Inc,C=US",
-        "notAfter": "2027-06-02T23:59:59Z",
+        "notAfter": "2027-06-16T23:59:59Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -15237,7 +15120,7 @@
         },
         "pqOnly": {
           "ok": false,
-          "detail": "TLS_FAIL"
+          "detail": "DNS_FAIL"
         },
         "pqAlt": {
           "ok": false,
@@ -15537,7 +15420,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2027-02-03T23:59:59Z",
+        "notAfter": "2027-06-22T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
@@ -16104,6 +15987,7 @@
       },
       "grade": "F",
       "hygieneFlags": [
+        "CERT_EXPIRING_SOON",
         "CERT_INVALID",
         "LEGACY_TLS",
         "NO_HSTS"
@@ -17085,8 +16969,7 @@
           "detail": "TLS_FAIL"
         },
         "tls13": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         },
         "legacy": {
           "ok": false,
@@ -17107,59 +16990,12 @@
       "subsector": "iit",
       "verified": true,
       "shelfLifeYears": 5,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "X25519MLKEM768",
-        "pqHybrid": {
-          "x25519mlkem768": true,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
-        "alpn": "http/1.1"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp 14.139.196.75:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2027-03-23T23:59:59Z",
-        "chainSignatureAlgorithms": [
-          "SHA256-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": true,
-        "server": "IITGServer",
-        "cdn": null
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.3 X25519MLKEM768"
-        },
-        "pqOnly": {
-          "ok": true
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": true
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "A+",
+      "grade": null,
       "hygieneFlags": [],
       "hndlRisk": 0
     },
@@ -17390,6 +17226,10 @@
         "valid": false,
         "validationError": "x509: certificate signed by unknown authority"
       },
+      "http": {
+        "hsts": true,
+        "cdn": null
+      },
       "probes": {
         "default": {
           "ok": true,
@@ -17411,8 +17251,7 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": false,
-          "detail": "TIMEOUT"
+          "ok": true
         }
       },
       "grade": "F",
@@ -17511,7 +17350,7 @@
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
         "issuer": "CN=Sectigo Public Server Authentication CA DV R36,O=Sectigo Limited,C=GB",
-        "notAfter": "2026-12-09T23:59:59Z",
+        "notAfter": "2027-06-17T23:59:59Z",
         "chainSignatureAlgorithms": [
           "SHA384-RSA",
           "SHA384-RSA",
@@ -17549,9 +17388,7 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [
-        "CERT_EXPIRING_SOON"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 32
     },
     {
@@ -17561,63 +17398,14 @@
       "subsector": "iit",
       "verified": true,
       "shelfLifeYears": 5,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "X25519",
-        "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
-        "alpn": "h2"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp 203.110.243.180:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 4096,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GeoTrust TLS RSA CA G1,OU=www.digicert.com,O=DigiCert Inc,C=US",
-        "notAfter": "2027-05-15T23:59:59Z",
-        "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": true,
-        "server": "Apache/2.4.53 (Red Hat Enterprise Linux) OpenSSL/3.0.7 mod_fcgid/2.3.9",
-        "cdn": null
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.3 X25519"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": true
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "C",
+      "grade": null,
       "hygieneFlags": [],
-      "hndlRisk": 32
+      "hndlRisk": 0
     },
     {
       "host": "www.iitm.ac.in",
@@ -17717,7 +17505,7 @@
       },
       "http": {
         "hsts": false,
-        "server": "nginx/1.31.4",
+        "server": "nginx",
         "cdn": null
       },
       "probes": {
@@ -17910,8 +17698,8 @@
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=GlobalSign RSA OV SSL CA 2018,O=GlobalSign nv-sa,C=BE",
-        "notAfter": "2026-12-09T11:11:14Z",
+        "issuer": "CN=GlobalSign GCC R46 OV TLS CA 2025,O=GlobalSign nv-sa,C=BE",
+        "notAfter": "2027-06-19T06:01:05Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA"
         ],
@@ -17947,7 +17735,6 @@
       },
       "grade": "A+",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -18267,7 +18054,9 @@
         }
       },
       "grade": "D",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 100
     },
     {
@@ -18305,7 +18094,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v101nyc1-www",
+        "server": "v/7.0.6/6.6.9/v100nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -18728,14 +18517,64 @@
       "subsector": "research",
       "verified": true,
       "shelfLifeYears": 5,
-      "reachable": false,
-      "error": {
-        "code": "TIMEOUT",
-        "detail": "dial tcp 59.160.212.35:443: i/o timeout"
+      "reachable": true,
+      "tls": {
+        "maxVersion": "TLS1.3",
+        "defaultGroup": "X25519",
+        "pqHybrid": {
+          "x25519mlkem768": false,
+          "secp256r1mlkem768": false,
+          "secp384r1mlkem1024": false
+        },
+        "legacyEnabled": false,
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "alpn": "http/1.1"
       },
-      "grade": null,
-      "hygieneFlags": [],
-      "hndlRisk": 0
+      "cert": {
+        "keyAlgorithm": "RSA",
+        "keySize": 2048,
+        "signatureAlgorithm": "SHA256-RSA",
+        "issuer": "CN=Sectigo Public Server Authentication CA DV R36,O=Sectigo Limited,C=GB",
+        "notAfter": "2027-05-19T23:59:59Z",
+        "chainSignatureAlgorithms": [
+          "SHA384-RSA"
+        ],
+        "valid": true
+      },
+      "http": {
+        "hsts": false,
+        "server": "nginx",
+        "cdn": null
+      },
+      "probes": {
+        "default": {
+          "ok": true,
+          "detail": "TLS1.3 X25519"
+        },
+        "pqOnly": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "pqAlt": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "tls13": {
+          "ok": true
+        },
+        "legacy": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "head": {
+          "ok": true
+        }
+      },
+      "grade": "C",
+      "hygieneFlags": [
+        "NO_HSTS"
+      ],
+      "hndlRisk": 32
     },
     {
       "host": "www.isro.gov.in",
@@ -19317,7 +19156,9 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 32
     },
     {
@@ -19394,8 +19235,8 @@
       "shelfLifeYears": 25,
       "reachable": false,
       "error": {
-        "code": "TIMEOUT",
-        "detail": "dial tcp 103.138.196.75:443: i/o timeout"
+        "code": "DNS_FAIL",
+        "detail": "DNS lookup failed: lookup www.karnataka.gov.in: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -19498,8 +19339,8 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "awselb/2.0",
+        "hsts": true,
+        "server": "nginx",
         "cdn": null
       },
       "probes": {
@@ -19527,9 +19368,7 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 56
     },
     {
@@ -20580,8 +20419,8 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "awselb/2.0",
+        "hsts": true,
+        "server": "Apache",
         "cdn": null
       },
       "probes": {
@@ -20607,9 +20446,7 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 0
     },
     {
@@ -20826,7 +20663,7 @@
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
         "issuer": "CN=YR1,O=Let's Encrypt,C=US",
-        "notAfter": "2026-12-07T19:14:56Z",
+        "notAfter": "2027-03-05T06:32:16Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -20863,7 +20700,6 @@
       },
       "grade": "A+",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -20959,7 +20795,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-08T23:59:59Z",
+        "notAfter": "2027-04-26T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
@@ -20995,7 +20831,6 @@
       },
       "grade": "A+",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
         "NO_HSTS"
       ],
       "hndlRisk": 0
@@ -21033,8 +20868,7 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "CloudFront",
+        "hsts": true,
         "cdn": "cloudfront"
       },
       "probes": {
@@ -21060,9 +20894,7 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 0
     },
     {
@@ -21804,8 +21636,8 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "awselb/2.0",
+        "hsts": true,
+        "server": "nginx",
         "cdn": null
       },
       "probes": {
@@ -21834,8 +21666,7 @@
       },
       "grade": "C",
       "hygieneFlags": [
-        "CERT_EXPIRING_SOON",
-        "NO_HSTS"
+        "CERT_EXPIRING_SOON"
       ],
       "hndlRisk": 49
     },
@@ -21860,12 +21691,11 @@
       },
       "cert": {
         "keyAlgorithm": "RSA",
-        "keySize": 2048,
+        "keySize": 4096,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Sectigo Public Server Authentication CA DV R36,O=Sectigo Limited,C=GB",
-        "notAfter": "2026-12-19T23:59:59Z",
+        "issuer": "CN=RapidSSL G5 TLS RSA4096 SHA384 2022 CA1,O=DigiCert\\, Inc.,C=US",
+        "notAfter": "2027-06-17T23:59:59Z",
         "chainSignatureAlgorithms": [
-          "SHA384-RSA",
           "SHA384-RSA",
           "SHA384-RSA"
         ],
@@ -22172,7 +22002,9 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 100
     },
     {
@@ -22706,14 +22538,15 @@
       "shelfLifeYears": 5,
       "reachable": true,
       "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "X25519MLKEM768",
+        "maxVersion": "TLS1.2",
+        "defaultGroup": "X25519",
         "pqHybrid": {
-          "x25519mlkem768": true,
-          "secp256r1mlkem768": true
+          "x25519mlkem768": false,
+          "secp256r1mlkem768": false,
+          "secp384r1mlkem1024": false
         },
         "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
         "alpn": "http/1.1"
       },
       "cert": {
@@ -22737,16 +22570,19 @@
       "probes": {
         "default": {
           "ok": true,
-          "detail": "TLS1.3 X25519MLKEM768"
+          "detail": "TLS1.2 X25519"
         },
         "pqOnly": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         },
         "pqAlt": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         },
         "tls13": {
-          "ok": true
+          "ok": false,
+          "detail": "TLS_FAIL"
         },
         "legacy": {
           "ok": false,
@@ -22756,11 +22592,11 @@
           "ok": true
         }
       },
-      "grade": "A+",
+      "grade": "D",
       "hygieneFlags": [
         "NO_HSTS"
       ],
-      "hndlRisk": 0
+      "hndlRisk": 32
     },
     {
       "host": "www.nitjsr.ac.in",
@@ -22836,23 +22672,23 @@
       "shelfLifeYears": 5,
       "reachable": true,
       "tls": {
-        "maxVersion": "TLS1.2",
-        "defaultGroup": "P-256",
+        "maxVersion": "TLS1.3",
+        "defaultGroup": "X25519",
         "pqHybrid": {
           "x25519mlkem768": false,
           "secp256r1mlkem768": false,
           "secp384r1mlkem1024": false
         },
         "legacyEnabled": false,
-        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "cipherSuite": "TLS_AES_256_GCM_SHA384",
         "alpn": "h2"
       },
       "cert": {
         "keyAlgorithm": "RSA",
         "keySize": 2048,
         "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=YR1,O=Let's Encrypt,C=US",
-        "notAfter": "2027-01-01T05:22:20Z",
+        "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+        "notAfter": "2027-03-02T19:13:54Z",
         "chainSignatureAlgorithms": [
           "SHA256-RSA",
           "SHA256-RSA"
@@ -22867,7 +22703,7 @@
       "probes": {
         "default": {
           "ok": true,
-          "detail": "TLS1.2 P-256"
+          "detail": "TLS1.3 X25519"
         },
         "pqOnly": {
           "ok": false,
@@ -22878,8 +22714,7 @@
           "detail": "TLS_FAIL"
         },
         "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "legacy": {
           "ok": false,
@@ -22889,7 +22724,7 @@
           "ok": true
         }
       },
-      "grade": "D",
+      "grade": "C",
       "hygieneFlags": [
         "NO_HSTS"
       ],
@@ -23322,7 +23157,7 @@
       },
       "http": {
         "hsts": true,
-        "server": "v/7.0.6/6.6.9/v100nyc1-www",
+        "server": "v/7.0.6/6.6.9/v108nyc1-www",
         "cdn": "other"
       },
       "probes": {
@@ -23378,7 +23213,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-18T23:59:59Z",
+        "notAfter": "2027-06-20T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
@@ -23549,7 +23384,7 @@
       "reachable": false,
       "error": {
         "code": "TLS_FAIL",
-        "detail": "read tcp 10.1.0.241:50222-\u003e20.219.187.119:443: read: connection reset by peer"
+        "detail": "read tcp 10.0.133.222:58514-\u003e20.219.187.119:443: read: connection reset by peer"
       },
       "probes": {
         "default": {
@@ -25402,14 +25237,14 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
-        "notAfter": "2026-12-18T23:59:59Z",
+        "notAfter": "2027-06-20T23:59:59Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384"
         ],
         "valid": true
       },
       "http": {
-        "hsts": false,
+        "hsts": true,
         "cdn": null
       },
       "probes": {
@@ -25436,9 +25271,7 @@
         }
       },
       "grade": "A+",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 0
     },
     {
@@ -25474,7 +25307,7 @@
       },
       "http": {
         "hsts": false,
-        "server": "CloudFront",
+        "server": "nginx",
         "cdn": "cloudfront"
       },
       "probes": {
@@ -25600,8 +25433,7 @@
         "valid": true
       },
       "http": {
-        "hsts": false,
-        "server": "awselb/2.0",
+        "hsts": true,
         "cdn": null
       },
       "probes": {
@@ -25629,9 +25461,7 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
+      "hygieneFlags": [],
       "hndlRisk": 100
     },
     {
@@ -25774,63 +25604,14 @@
       "subsector": "card_issuer",
       "verified": true,
       "shelfLifeYears": 7,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.2",
-        "defaultGroup": "P-256",
-        "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp [2001:df6:1:9::27]:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=Corporation Service Company RSA OV SSL CA 2,O=Corporation Service Company,C=US",
-        "notAfter": "2027-03-05T23:59:59Z",
-        "chainSignatureAlgorithms": [
-          "SHA384-RSA",
-          "SHA384-RSA",
-          "SHA384-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": true,
-        "cdn": "other"
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.2 P-256"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TIMEOUT"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "D",
+      "grade": null,
       "hygieneFlags": [],
-      "hndlRisk": 49
+      "hndlRisk": 0
     },
     {
       "host": "www.sbigeneral.in",
@@ -27079,7 +26860,7 @@
         "curve": "P-256",
         "signatureAlgorithm": "ECDSA-SHA384",
         "issuer": "CN=YE2,O=Let's Encrypt,C=US",
-        "notAfter": "2027-01-02T11:15:45Z",
+        "notAfter": "2027-03-03T10:27:08Z",
         "chainSignatureAlgorithms": [
           "ECDSA-SHA384",
           "ECDSA-SHA384",
@@ -27257,15 +27038,15 @@
       "shelfLifeYears": 15,
       "reachable": true,
       "tls": {
-        "maxVersion": "TLS1.2",
-        "defaultGroup": "P-256",
+        "maxVersion": "TLS1.3",
+        "defaultGroup": "X25519MLKEM768",
         "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
+          "x25519mlkem768": true,
+          "secp256r1mlkem768": true
         },
         "legacyEnabled": false,
-        "cipherSuite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "alpn": "h2"
       },
       "cert": {
         "keyAlgorithm": "RSA",
@@ -27285,19 +27066,16 @@
       "probes": {
         "default": {
           "ok": true,
-          "detail": "TLS1.2 P-256"
+          "detail": "TLS1.3 X25519MLKEM768"
         },
         "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "tls13": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         },
         "legacy": {
           "ok": false,
@@ -27307,9 +27085,9 @@
           "ok": true
         }
       },
-      "grade": "D",
+      "grade": "A+",
       "hygieneFlags": [],
-      "hndlRisk": 68
+      "hndlRisk": 0
     },
     {
       "host": "www.tatacapital.com",
@@ -27580,7 +27358,7 @@
       "reachable": false,
       "error": {
         "code": "TIMEOUT",
-        "detail": "dial tcp 103.182.105.11:443: i/o timeout"
+        "detail": "dial tcp 59.176.170.3:443: i/o timeout"
       },
       "grade": null,
       "hygieneFlags": [],
@@ -28114,7 +27892,9 @@
         }
       },
       "grade": "C",
-      "hygieneFlags": [],
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
       "hndlRisk": 32
     },
     {
@@ -28188,14 +27968,65 @@
       "subsector": "state",
       "verified": true,
       "shelfLifeYears": 25,
-      "reachable": false,
-      "error": {
-        "code": "TIMEOUT",
-        "detail": "dial tcp 103.59.65.104:443: i/o timeout"
+      "reachable": true,
+      "tls": {
+        "maxVersion": "TLS1.3",
+        "defaultGroup": "X25519",
+        "pqHybrid": {
+          "x25519mlkem768": false,
+          "secp256r1mlkem768": false,
+          "secp384r1mlkem1024": false
+        },
+        "legacyEnabled": false,
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "alpn": "h2"
       },
-      "grade": null,
-      "hygieneFlags": [],
-      "hndlRisk": 0
+      "cert": {
+        "keyAlgorithm": "RSA",
+        "keySize": 2048,
+        "signatureAlgorithm": "SHA256-RSA",
+        "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+        "notAfter": "2026-12-09T08:35:24Z",
+        "chainSignatureAlgorithms": [
+          "SHA256-RSA",
+          "SHA256-RSA"
+        ],
+        "valid": true
+      },
+      "http": {
+        "hsts": true,
+        "server": "nginx",
+        "cdn": null
+      },
+      "probes": {
+        "default": {
+          "ok": true,
+          "detail": "TLS1.3 X25519"
+        },
+        "pqOnly": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "pqAlt": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "tls13": {
+          "ok": true
+        },
+        "legacy": {
+          "ok": false,
+          "detail": "TLS_FAIL"
+        },
+        "head": {
+          "ok": true
+        }
+      },
+      "grade": "C",
+      "hygieneFlags": [
+        "CERT_EXPIRING_SOON"
+      ],
+      "hndlRisk": 100
     },
     {
       "host": "www.tnesevai.tn.gov.in",
@@ -29115,65 +28946,14 @@
       "subsector": "central_university",
       "verified": true,
       "shelfLifeYears": 5,
-      "reachable": true,
-      "tls": {
-        "maxVersion": "TLS1.3",
-        "defaultGroup": "X25519",
-        "pqHybrid": {
-          "x25519mlkem768": false,
-          "secp256r1mlkem768": false,
-          "secp384r1mlkem1024": false
-        },
-        "legacyEnabled": false,
-        "cipherSuite": "TLS_AES_256_GCM_SHA384",
-        "alpn": "http/1.1"
+      "reachable": false,
+      "error": {
+        "code": "TIMEOUT",
+        "detail": "dial tcp 103.14.99.163:443: i/o timeout"
       },
-      "cert": {
-        "keyAlgorithm": "RSA",
-        "keySize": 2048,
-        "signatureAlgorithm": "SHA256-RSA",
-        "issuer": "CN=YR2,O=Let's Encrypt,C=US",
-        "notAfter": "2027-02-13T07:52:48Z",
-        "chainSignatureAlgorithms": [
-          "SHA256-RSA",
-          "SHA256-RSA"
-        ],
-        "valid": true
-      },
-      "http": {
-        "hsts": false,
-        "server": "nginx",
-        "cdn": null
-      },
-      "probes": {
-        "default": {
-          "ok": true,
-          "detail": "TLS1.3 X25519"
-        },
-        "pqOnly": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "pqAlt": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "tls13": {
-          "ok": true
-        },
-        "legacy": {
-          "ok": false,
-          "detail": "TLS_FAIL"
-        },
-        "head": {
-          "ok": true
-        }
-      },
-      "grade": "C",
-      "hygieneFlags": [
-        "NO_HSTS"
-      ],
-      "hndlRisk": 32
+      "grade": null,
+      "hygieneFlags": [],
+      "hndlRisk": 0
     },
     {
       "host": "www.yashodahospitals.com",
@@ -29516,6 +29296,11 @@
         ],
         "valid": true
       },
+      "http": {
+        "hsts": true,
+        "server": "AkamaiGHost",
+        "cdn": "akamai"
+      },
       "probes": {
         "default": {
           "ok": true,
@@ -29536,8 +29321,7 @@
           "detail": "TLS_FAIL"
         },
         "head": {
-          "ok": false,
-          "detail": "TLS_FAIL"
+          "ok": true
         }
       },
       "grade": "A+",
